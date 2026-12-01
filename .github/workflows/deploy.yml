@@ -1,0 +1,43 @@
+name: Deploy to GitHub Pages
+
+on:
+  # Run on every push to main
+  push:
+    branches: [main]
+  # Allow running it manually from the Actions tab
+  workflow_dispatch:
+
+# Minimum permissions: read the code, publish to Pages and sign the deployment
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# If two pushes land back to back, cancel the older deploy and keep the latest
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install, build and upload site
+        uses: withastro/action@v6
+        with:
+          # Same pnpm major version we use locally
+          package-manager: pnpm@12
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
