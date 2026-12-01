@@ -1,0 +1,87 @@
+<!doctype html>
+<!--
+  Source for public/og-image.png (the preview shown when the site link is shared).
+  Rendered at 1200x630 with headless Chrome by scripts/generate-assets.mjs.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist/index.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono/400.css" />
+    <style>
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #0a0a0a;
+        color: #ededed;
+        font-family: 'Geist Variable', sans-serif;
+      }
+
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        padding: 64px 80px;
+        background: radial-gradient(700px circle at 85% 30%, rgb(61 220 132 / 0.14), transparent 70%);
+      }
+
+      .mono {
+        font-family: 'Geist Mono', monospace;
+      }
+
+      .logo {
+        font-size: 28px;
+        color: #888888;
+      }
+
+      .name {
+        font-size: 96px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+      }
+
+      .initial,
+      .accent {
+        color: #3ddc84;
+      }
+
+      .role {
+        margin-top: 24px;
+        font-size: 36px;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        font-size: 26px;
+        color: #888888;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="logo mono">~/smb</div>
+
+      <div>
+        <h1 class="name">
+          <span class="initial">S</span>tewar <span class="initial">M</span>arín <span class="initial">B</span>edoya
+        </h1>
+        <p class="role mono"><span class="accent">&gt;</span> Full Stack Software Engineer<span class="accent">_</span></p>
+      </div>
+
+      <div class="footer mono">
+        <span>Medellín, Colombia</span>
+        <span>is-stu.github.io</span>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,6 +1,8 @@
 {
   "meta.title": "Stewar Marín Bedoya — Full Stack Software Engineer",
   "meta.description": "Full stack software engineer based in Medellín, Colombia. TypeScript, Node.js, NestJS, React and AWS.",
+  "meta.ogImageAlt": "Card with the name Stewar Marín Bedoya and the role Full Stack Software Engineer",
+  "meta.ogLocale": "en_US",
 
   "nav.home": "Home",
   "nav.language": "Change language",
@@ -11,6 +13,7 @@
   "hero.tagline": "I build web products end to end, from API design to UI details.",
   "hero.location": "Medellín, Colombia · Remote",
   "hero.cta.contact": "Get in touch",
+  "hero.cta.cv": "Download CV",
 
   "about.title": "About me",
   "about.who.title": "Who I am",

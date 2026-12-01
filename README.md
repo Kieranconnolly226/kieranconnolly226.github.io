@@ -1,43 +1,77 @@
-# Astro Starter Kit: Minimal
+# ~/smb — Stewar Marín Bedoya
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+Personal portfolio of a Full Stack Software Engineer based in Medellín, Colombia.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+**Live:** [is-stu.github.io](https://is-stu.github.io) · [English version](https://is-stu.github.io/en/)
 
-## 🚀 Project Structure
+<p align="center">
+  <img src="docs/screenshot-desktop.png" alt="Portfolio home page on desktop, dark theme" width="72%" />
+  &nbsp;
+  <img src="docs/screenshot-mobile.png" alt="Portfolio home page on mobile, English version" width="22%" />
+</p>
 
-Inside of your Astro project, you'll see the following folders and files:
+## Highlights
+
+- **Static and fast:** built with [Astro](https://astro.build); the only JavaScript shipped is a few lines for the theme toggle and the hero spotlight.
+- **Bilingual (ES/EN)** with Astro's built-in i18n routing: Spanish at `/`, English at `/en/`. All copy lives in two JSON files, and TypeScript fails the build if a translation is missing.
+- **Terminal-inspired design:** typing effect, a mouse-following spotlight and scroll-driven reveals, mostly in pure CSS.
+- **Light and dark themes** with a cross-fade powered by the View Transitions API.
+- **Accessible by default:** semantic HTML, visible focus styles, and every animation respects `prefers-reduced-motion`.
+- **SEO ready:** canonical URLs, `hreflang` alternates and Open Graph tags with a custom preview image.
+- **Self-hosted fonts** (Geist and Geist Mono) through Astro's Fonts API, so no third-party font CDN at runtime.
+- **Continuous deployment** to GitHub Pages with GitHub Actions on every push to `main`.
+
+## Tech stack
+
+| Area          | Tools                                                             |
+| ------------- | ----------------------------------------------------------------- |
+| Framework     | Astro 7, TypeScript (strict)                                      |
+| Styling       | Plain CSS with custom properties, scoped component styles         |
+| Motion        | CSS animations, scroll-driven animations, View Transitions API    |
+| Quality       | `astro check` for type checking                                   |
+| Deploy        | GitHub Actions (`withastro/action`) → GitHub Pages                |
+
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+├── .github/workflows/deploy.yml   # Build and deploy to GitHub Pages
+├── docs/                          # README screenshots
+├── public/                        # Favicons and Open Graph image (served as-is)
+├── scripts/
+│   ├── assets/                    # Sources for the generated images
+│   └── generate-assets.mjs        # Renders og-image.png and icons with headless Chrome
+└── src/
+    ├── components/                # Hero, About, LangToggle, ThemeToggle
+    ├── data/profile.ts            # Language-independent data (name, links, stack)
+    ├── i18n/                      # es.json, en.json and the t() helper
+    ├── layouts/Base.astro         # <head>, SEO tags, header
+    ├── pages/                     # index.astro (ES) and en/index.astro (EN)
+    └── styles/global.css          # Design tokens, reset and shared utilities
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Getting started
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Requires Node.js 22+ and pnpm.
 
-Any static assets, like images, can be placed in the `public/` directory.
+```sh
+pnpm install
+pnpm dev        # http://localhost:4321
+```
 
-## 🧞 Commands
+| Command        | What it does                                                    |
+| -------------- | --------------------------------------------------------------- |
+| `pnpm dev`     | Start the dev server                                            |
+| `pnpm build`   | Build the production site into `dist/`                          |
+| `pnpm preview` | Serve the production build locally                              |
+| `pnpm check`   | Type-check `.astro` and `.ts` files                             |
+| `pnpm assets`  | Regenerate the Open Graph image and icons (needs Chrome)        |
 
-All commands are run from the root of the project, from a terminal:
+## Editing content
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+- **Text in both languages:** `src/i18n/es.json` and `src/i18n/en.json`. Spanish is the source of truth for the keys.
+- **Name, links and stack:** `src/data/profile.ts`.
+- **Colors and spacing:** the custom properties at the top of `src/styles/global.css`.
 
-## 👀 Want to learn more?
+## Deployment
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site with pnpm and publishes `dist/` to GitHub Pages.

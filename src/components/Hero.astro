@@ -44,6 +44,10 @@ const nameWords = profile.name.split(' ').map((word) => {
       <a class="button button-primary" href={profile.links.linkedin} rel="noopener" target="_blank">
         {t('hero.cta.contact')}
       </a>
+      <!-- `download` saves the PDF with this file name instead of opening it in the tab -->
+      <a class="button button-secondary" href={profile.cvUrl} download="CV-Stewar-Marin-Bedoya.pdf" hreflang="en">
+        {t('hero.cta.cv')}
+      </a>
       <ul class="links mono">
         <li><a href={profile.links.github} rel="noopener" target="_blank">GitHub</a></li>
         <li><a href={profile.links.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
@@ -191,6 +195,17 @@ const nameWords = profile.name.split(' ').map((word) => {
   .button-primary:hover {
     background: var(--color-accent);
     color: var(--color-bg);
+  }
+
+  /* Outlined variant: same size as the primary button, less visual weight */
+  .button-secondary {
+    border: 1px solid var(--color-border);
+    color: var(--color-fg);
+  }
+
+  .button-secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
   }
 
   .links {

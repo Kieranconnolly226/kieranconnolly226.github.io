@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check",
+    "assets": "node scripts/generate-assets.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

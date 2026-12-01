@@ -12,6 +12,11 @@ const t = useTranslations(lang);
 const title = t('meta.title');
 const description = t('meta.description');
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og-image.png', Astro.site);
+// Open Graph locales of the other languages, e.g. "en_US" when on the Spanish page
+const ogAlternateLocales = locales
+  .filter((locale) => locale !== lang)
+  .map((locale) => useTranslations(locale)('meta.ogLocale'));
 ---
 
 <!doctype html>
@@ -28,8 +33,27 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {locales.map((locale) => <link rel="alternate" hreflang={locale} href={getAbsoluteLocaleUrl(locale)} />)}
     <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLang)} />
 
+    <!-- Open Graph: how the link looks when shared on LinkedIn, WhatsApp, Slack... -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="~/smb" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t('meta.ogImageAlt')} />
+    <meta property="og:locale" content={t('meta.ogLocale')} />
+    {ogAlternateLocales.map((locale) => <meta property="og:locale:alternate" content={locale} />)}
+
+    <!-- X/Twitter reads Open Graph too; this only asks for the large image layout -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Icons: SVG for modern browsers, .ico as fallback, PNG for the iOS home screen -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0a0a0a" />
 
     <!-- Self-hosted fonts; only the regular weight is preloaded -->
     <Font cssVariable="--font-sans" preload={[{ weight: 400 }]} />
