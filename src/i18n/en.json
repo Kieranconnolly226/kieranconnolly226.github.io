@@ -4,6 +4,7 @@
 
   "nav.home": "Home",
   "nav.language": "Change language",
+  "theme.toggle": "Toggle light/dark theme",
 
   "hero.greeting": "Hi, I'm",
   "hero.role": "Full Stack Software Engineer",

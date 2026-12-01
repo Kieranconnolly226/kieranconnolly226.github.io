@@ -3,34 +3,114 @@ import { profile } from '../data/profile';
 import { getLang, useTranslations } from '../i18n/utils';
 
 const t = useTranslations(getLang(Astro.currentLocale));
+const role = t('hero.role');
+// Number of characters in the role, used by the CSS typing animation
+const roleChars = [...role].length;
+
+// Split the name into words so the first letter of each one can be highlighted
+const nameWords = profile.name.split(' ').map((word) => {
+  const [initial, ...rest] = [...word];
+  return { initial, rest: rest.join('') };
+});
 ---
 
-<section class="hero container" aria-labelledby="hero-title">
-  <p class="greeting mono">{t('hero.greeting')}</p>
-  <h1 id="hero-title" class="name">{profile.name}</h1>
+<section class="hero" aria-labelledby="hero-title" data-spotlight>
+  <div class="container hero-inner">
+    <p class="greeting mono">{t('hero.greeting')}</p>
 
-  <!-- Terminal-style line. Day 2 adds the typing animation here. -->
-  <p class="role mono">
-    <span class="prompt" aria-hidden="true">&gt;</span>
-    {t('hero.role')}<span class="cursor" aria-hidden="true">_</span>
-  </p>
+    <h1 id="hero-title" class="name">
+      {
+        nameWords.map(({ initial, rest }, index) => (
+          <>
+            {index > 0 && ' '}
+            <span class="initial">{initial}</span>
+            {rest}
+          </>
+        ))
+      }
+    </h1>
 
-  <p class="tagline">{t('hero.tagline')}</p>
-  <p class="location mono">{t('hero.location')}</p>
+    <p class="role mono">
+      <span class="prompt" aria-hidden="true">&gt;</span>
+      <span class="typed" style={`--chars: ${roleChars}`}>{role}</span><span class="cursor" aria-hidden="true"
+        >_</span
+      >
+    </p>
 
-  <div class="actions">
-    <a class="button button-primary" href={profile.links.linkedin} rel="noopener" target="_blank">
-      {t('hero.cta.contact')}
-    </a>
-    <ul class="links mono">
-      <li><a href={profile.links.github} rel="noopener" target="_blank">GitHub</a></li>
-      <li><a href={profile.links.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
-    </ul>
+    <p class="tagline">{t('hero.tagline')}</p>
+    <p class="location mono">{t('hero.location')}</p>
+
+    <div class="actions">
+      <a class="button button-primary" href={profile.links.linkedin} rel="noopener" target="_blank">
+        {t('hero.cta.contact')}
+      </a>
+      <ul class="links mono">
+        <li><a href={profile.links.github} rel="noopener" target="_blank">GitHub</a></li>
+        <li><a href={profile.links.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Spotlight: a soft glow that follows the mouse ---------- */
+
+  function spotlight(element: HTMLElement): void {
+    let pending = 0;
+    // Tells CSS the glow can be shown: without this flag it would sit still in one spot
+    element.dataset.spotlightReady = '';
+
+    element.addEventListener('pointermove', (event) => {
+      // Batch updates to one per animation frame
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(() => {
+        const rect = element.getBoundingClientRect();
+        element.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+        element.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  // Only with motion allowed and on devices with a real mouse (touch screens have no hover)
+  const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!reduceMotion && hasMouse) {
+    document.querySelectorAll<HTMLElement>('[data-spotlight]').forEach(spotlight);
+  }
+</script>
+
 <style>
   .hero {
+    /* Creates a stacking context so the glow (z-index: -1) stays behind the text */
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Spotlight layer. Its position comes from --spot-x / --spot-y, set by the script */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      600px circle at var(--spot-x, 30%) var(--spot-y, 40%),
+      color-mix(in srgb, var(--color-accent) 12%, transparent),
+      transparent 70%
+    );
+    /* Fade the glow out near the top and bottom edges so it never ends in a hard line */
+    mask-image: linear-gradient(to bottom, transparent, black 15%, black 70%, transparent);
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+
+  /* Only when the script is tracking the mouse (data-spotlight-ready is set) */
+  .hero[data-spotlight-ready]:hover::before {
+    opacity: 1;
+  }
+
+  .hero-inner {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -49,6 +129,10 @@ const t = useTranslations(getLang(Astro.currentLocale));
     letter-spacing: -0.03em;
   }
 
+  .initial {
+    color: var(--color-accent);
+  }
+
   .role {
     font-size: clamp(1rem, 2.5vw, 1.25rem);
   }
@@ -56,6 +140,13 @@ const t = useTranslations(getLang(Astro.currentLocale));
   .prompt {
     color: var(--color-accent);
     margin-right: 0.5ch;
+  }
+
+  .typed {
+    display: inline-block;
+    vertical-align: bottom;
+    overflow: hidden;
+    white-space: nowrap;
   }
 
   .cursor {
@@ -87,6 +178,9 @@ const t = useTranslations(getLang(Astro.currentLocale));
     border-radius: var(--radius);
     font-weight: 500;
     text-decoration: none;
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
   }
 
   .button-primary {
@@ -105,5 +199,31 @@ const t = useTranslations(getLang(Astro.currentLocale));
     padding: 0;
     list-style: none;
     font-size: 0.9375rem;
+  }
+
+  /* Animations only run when the user has not asked the OS to reduce motion */
+  @media (prefers-reduced-motion: no-preference) {
+    /* Typing effect: the width grows one character (1ch) per step.
+       Works because the mono font makes every character exactly 1ch wide. */
+    .typed {
+      width: 0;
+      animation: typing calc(var(--chars) * 45ms) steps(var(--chars), end) 500ms forwards;
+    }
+
+    .cursor {
+      animation: blink 1s step-end infinite;
+    }
+  }
+
+  @keyframes typing {
+    to {
+      width: calc(var(--chars) * 1ch);
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
   }
 </style>

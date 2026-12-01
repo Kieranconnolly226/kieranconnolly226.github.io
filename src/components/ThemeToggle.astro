@@ -1,0 +1,94 @@
+---
+import { getLang, useTranslations } from '../i18n/utils';
+
+const t = useTranslations(getLang(Astro.currentLocale));
+---
+
+<button type="button" class="theme-toggle" aria-label={t('theme.toggle')} title={t('theme.toggle')} data-theme-toggle>
+  <!-- Sun: shown in dark mode (click to go light) -->
+  <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path
+      d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+    ></path>
+  </svg>
+  <!-- Moon: shown in light mode (click to go dark) -->
+  <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<script>
+  type Theme = 'light' | 'dark';
+
+  const root = document.documentElement;
+
+  function applyTheme(theme: Theme): void {
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // Storage can be blocked (private mode); the theme still changes for this visit
+    }
+  }
+
+  function toggleTheme(): void {
+    const next: Theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // View Transitions API: the browser snapshots the page and cross-fades to the new theme.
+    // Browsers without it (or users who prefer less motion) get an instant switch.
+    if (!('startViewTransition' in document) || reduceMotion) {
+      applyTheme(next);
+      return;
+    }
+    document.startViewTransition(() => applyTheme(next));
+  }
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    button.addEventListener('click', toggleTheme);
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--color-fg);
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    color: var(--color-accent);
+  }
+
+  .icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Show only the icon that matches the current theme.
+     :global() is needed because data-theme lives on <html>, outside this component. */
+  .icon-moon {
+    display: none;
+  }
+
+  :global([data-theme='light']) .icon-sun {
+    display: none;
+  }
+
+  :global([data-theme='light']) .icon-moon {
+    display: block;
+  }
+</style>

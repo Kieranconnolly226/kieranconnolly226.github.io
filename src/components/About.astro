@@ -14,12 +14,12 @@ const blocks: Array<{ title: UIKey; body: UIKey }> = [
 
 <section class="about container" aria-labelledby="about-title">
   <p class="label" aria-hidden="true">// 01</p>
-  <h2 id="about-title" class="section-title">{t('about.title')}</h2>
+  <h2 id="about-title" class="section-title reveal">{t('about.title')}</h2>
 
   <div class="blocks">
     {
       blocks.map((block) => (
-        <article class="block">
+        <article class="block reveal">
           <h3 class="block-title mono">{t(block.title)}</h3>
           <p>{t(block.body)}</p>
         </article>
@@ -27,8 +27,8 @@ const blocks: Array<{ title: UIKey; body: UIKey }> = [
     }
   </div>
 
-  <h3 class="block-title mono">{t('about.stack.title')}</h3>
-  <ul class="stack mono">
+  <h3 class="block-title mono reveal">{t('about.stack.title')}</h3>
+  <ul class="stack mono reveal">
     {profile.stack.map((tech) => <li>{tech}</li>)}
   </ul>
 </section>

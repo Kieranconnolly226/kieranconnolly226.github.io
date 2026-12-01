@@ -4,6 +4,7 @@
 
   "nav.home": "Inicio",
   "nav.language": "Cambiar idioma",
+  "theme.toggle": "Cambiar tema claro/oscuro",
 
   "hero.greeting": "Hola, soy",
   "hero.role": "Full Stack Software Engineer",

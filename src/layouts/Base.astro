@@ -2,6 +2,7 @@
 import { Font } from 'astro:assets';
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
 import LangToggle from '../components/LangToggle.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { defaultLang, getLang, locales, useTranslations } from '../i18n/utils';
 import '../styles/global.css';
 
@@ -36,16 +37,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
     <!-- Apply the saved theme before the first paint to avoid a flash of the wrong theme -->
     <script is:inline>
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'light' || savedTheme === 'dark') {
-        document.documentElement.dataset.theme = savedTheme;
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // Storage can be blocked (private mode); keep the default theme
       }
     </script>
   </head>
   <body>
     <header class="site-header container">
-      <a class="logo mono" href={getRelativeLocaleUrl(lang)} aria-label={t('nav.home')}>~/stewar</a>
-      <LangToggle />
+      <a class="logo mono" href={getRelativeLocaleUrl(lang)} aria-label={t('nav.home')}>~/smb</a>
+      <div class="header-actions">
+        <LangToggle />
+        <ThemeToggle />
+      </div>
     </header>
 
     <main>
@@ -60,6 +68,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     align-items: center;
     justify-content: space-between;
     padding-block: 1.5rem;
+    /* Named so it stays still while the rest of the page cross-fades between languages */
+    view-transition-name: site-header;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
   }
 
   .logo {

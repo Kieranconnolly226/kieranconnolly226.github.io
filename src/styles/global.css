@@ -113,6 +113,44 @@ a:hover {
   color: var(--color-accent);
 }
 
+/* ---------- Motion ---------- */
+
+/* Everything here only runs if the user has not asked the OS to reduce motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Cross-document View Transitions: when navigating between pages
+     (e.g. ES -> EN) the browser cross-fades instead of a hard reload flash.
+     No JavaScript needed; unsupported browsers just navigate normally. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Scroll reveal: elements with .reveal fade and slide in as they enter the viewport.
+     Scroll-driven animations are tied to scroll position instead of time.
+     @supports keeps browsers without them showing the content as-is. */
+  @supports (animation-timeline: view()) {
+    /* Longhand properties on purpose: some browsers do not accept a timeline
+       inside the `animation` shorthand, and the minifier would merge them. */
+    .reveal {
+      animation-name: reveal;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Hidden visually but still read by screen readers */
 .sr-only {
   position: absolute;
