@@ -1,0 +1,22 @@
+{
+  "meta.title": "Stewar Marín Bedoya — Full Stack Software Engineer",
+  "meta.description": "Ingeniero de software full stack en Medellín, Colombia. TypeScript, Node.js, NestJS, React y AWS.",
+
+  "nav.home": "Inicio",
+  "nav.language": "Cambiar idioma",
+
+  "hero.greeting": "Hola, soy",
+  "hero.role": "Full Stack Software Engineer",
+  "hero.tagline": "Construyo productos web de punta a punta, del diseño de la API al detalle de la UI.",
+  "hero.location": "Medellín, Colombia · Remoto",
+  "hero.cta.contact": "Contactarme",
+
+  "about.title": "Sobre mí",
+  "about.who.title": "Quién soy",
+  "about.who.body": "Ingeniero de software full stack con más de 5 años construyendo aplicaciones web con TypeScript, Node.js, NestJS y React sobre AWS, en proyectos de HR-tech, salud y servicios sociales.",
+  "about.work.title": "Qué he hecho",
+  "about.work.body": "En FullStack Labs construí integraciones con Hireflix, Calendly/Webflow y HubSpot, tareas automatizadas con cron jobs y features sobre NestJS, React y PostgreSQL, probadas con Vitest y Playwright. En Sofka trabajé en plataformas de salud para SURA, eMed y Compensar: APIs REST, migración a AWS con Terraform y backend en Java Spring Boot con Clean Architecture.",
+  "about.ai.title": "Cómo trabajo",
+  "about.ai.body": "Uso Claude Code a diario para desarrollo asistido por IA: creé agentes especializados y una skill de code review, y cada cambio pasa por revisión y pruebas automatizadas antes de llegar a producción.",
+  "about.stack.title": "Stack"
+}

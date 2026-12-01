@@ -1,0 +1,43 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getLang, languages, locales, useTranslations } from '../i18n/utils';
+
+const current = getLang(Astro.currentLocale);
+const t = useTranslations(current);
+---
+
+<nav class="lang-toggle mono" aria-label={t('nav.language')}>
+  {
+    locales.map((locale) => (
+      <a
+        href={getRelativeLocaleUrl(locale)}
+        hreflang={locale}
+        lang={locale}
+        title={languages[locale]}
+        aria-current={locale === current ? 'page' : undefined}
+      >
+        {locale.toUpperCase()}
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .lang-toggle {
+    display: flex;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  a {
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius);
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+
+  a[aria-current='page'] {
+    color: var(--color-fg);
+    background: var(--color-surface);
+  }
+</style>
