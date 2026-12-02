@@ -27,6 +27,7 @@ Personal portfolio of a Full Stack Software Engineer based in Medellín, Colombi
 | ------------- | ----------------------------------------------------------------- |
 | Framework     | Astro 7, TypeScript (strict)                                      |
 | Styling       | Plain CSS with custom properties, scoped component styles         |
+| Icons         | Simple Icons, inlined as SVG at build time                        |
 | Motion        | CSS animations, scroll-driven animations, View Transitions API    |
 | Quality       | `astro check` for type checking                                   |
 | Deploy        | GitHub Actions (`withastro/action`) → GitHub Pages                |
@@ -41,8 +42,8 @@ Personal portfolio of a Full Stack Software Engineer based in Medellín, Colombi
 │   ├── assets/                    # Sources for the generated images
 │   └── generate-assets.mjs        # Renders og-image.png and icons with headless Chrome
 └── src/
-    ├── components/                # Hero, About, LangToggle, ThemeToggle
-    ├── data/profile.ts            # Language-independent data (name, links, stack)
+    ├── components/                # Hero, Experience, About, Certifications, TechChips, toggles
+    ├── data/                      # Profile, work history, certifications and tech icons
     ├── i18n/                      # es.json, en.json and the t() helper
     ├── layouts/Base.astro         # <head>, SEO tags, header
     ├── pages/                     # index.astro (ES) and en/index.astro (EN)
@@ -70,6 +71,9 @@ pnpm dev        # http://localhost:4321
 
 - **Text in both languages:** `src/i18n/es.json` and `src/i18n/en.json`. Spanish is the source of truth for the keys.
 - **Name, links and stack:** `src/data/profile.ts`.
+- **Work history:** `src/data/experience.ts` (each entry holds both languages side by side).
+- **Certifications and courses:** `src/data/certifications.ts`.
+- **Tech icons:** `src/data/tech-icons.ts` maps each technology name to its [Simple Icons](https://simpleicons.org) logo.
 - **Colors and spacing:** the custom properties at the top of `src/styles/global.css`.
 
 ## Deployment
