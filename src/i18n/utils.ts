@@ -30,3 +30,11 @@ export function useTranslations(lang: Lang) {
     return ui[lang][key];
   };
 }
+
+/** Formats a "YYYY-MM" string as a short month and year: "jun 2025" (es) or "Jun 2025" (en). */
+export function formatMonth(yearMonth: string, lang: Lang): string {
+  const [year, month] = yearMonth.split('-').map(Number);
+  // Day 1 at noon UTC, and format in UTC, so no time zone can push it into another month
+  const date = new Date(Date.UTC(year, month - 1, 1, 12));
+  return new Intl.DateTimeFormat(lang, { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(date);
+}

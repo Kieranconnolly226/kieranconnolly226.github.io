@@ -1,0 +1,128 @@
+---
+import { certifications, courses } from '../data/certifications';
+import { getLang, useTranslations } from '../i18n/utils';
+
+const t = useTranslations(getLang(Astro.currentLocale));
+---
+
+<section id="certifications" class="section container" aria-labelledby="certifications-title">
+  <p class="label" aria-hidden="true">// 03</p>
+  <h2 id="certifications-title" class="section-title reveal">{t('certifications.title')}</h2>
+
+  <ul class="grid">
+    {
+      certifications.map((cert) => (
+        <li class="card reveal">
+          <h3 class="name">{cert.name}</h3>
+          <p class="meta mono">
+            {cert.issuer} · {cert.year}
+          </p>
+          {cert.url && (
+            <a class="credential mono" href={cert.url} rel="noopener" target="_blank">
+              {t('certifications.view')} ↗
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+
+  <h3 class="courses-title mono reveal">{t('certifications.courses')}</h3>
+  <ul class="courses reveal">
+    {
+      courses.map((course) => (
+        <li>
+          {course.url ? (
+            <a href={course.url} rel="noopener" target="_blank">
+              {course.name}
+            </a>
+          ) : (
+            course.name
+          )}
+          <span class="meta mono">
+            {course.issuer} · {course.year}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  /* As many columns of at least 16rem as fit; one column on phones */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    transition: border-color 200ms ease;
+  }
+
+  .card:hover {
+    border-color: var(--color-accent);
+  }
+
+  .name {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .meta {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  .courses-title {
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-accent);
+  }
+
+  /* Compact two-column list on wide screens, one column on phones */
+  .courses {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: 0.75rem 2rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+  }
+
+  .courses li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .courses a {
+    text-decoration: none;
+  }
+
+  .courses a:hover {
+    text-decoration: underline;
+  }
+
+  .credential {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+</style>

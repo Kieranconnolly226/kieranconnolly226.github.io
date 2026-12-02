@@ -1,0 +1,56 @@
+---
+import { getTechIcon } from '../data/tech-icons';
+
+interface Props {
+  items: readonly string[];
+  /** Accessible name for the list, e.g. "Technologies used" */
+  label?: string;
+  class?: string;
+}
+
+const { items, label, class: className } = Astro.props;
+---
+
+<ul class:list={['chips', 'mono', className]} aria-label={label}>
+  {
+    items.map((name) => {
+      const icon = getTechIcon(name);
+      return (
+        <li>
+          <svg class:list={['icon', icon.style]} viewBox="0 0 24 24" aria-hidden="true">
+            <path d={icon.path} />
+          </svg>
+          {name}
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .icon {
+    flex: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    /* Monochrome icons that follow the text color, in light and dark themes */
+    color: var(--color-muted);
+  }
+
+  .fill {
+    fill: currentColor;
+  }
+
+  .stroke {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

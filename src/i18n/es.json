@@ -8,19 +8,25 @@
   "nav.language": "Cambiar idioma",
   "theme.toggle": "Cambiar tema claro/oscuro",
 
-  "hero.greeting": "Hola, soy",
+  "hero.greeting": "Hey parce!, soy",
   "hero.role": "Full Stack Software Engineer",
-  "hero.tagline": "Construyo productos web de punta a punta, del diseño de la API al detalle de la UI.",
-  "hero.location": "Medellín, Colombia · Remoto",
+  "hero.tagline": "Ingeniero de software con +5 años convirtiendo problemas en soluciones. Combino criterio técnico y desarrollo asistido por IA para entregar más rápido sin sacrificar calidad.",
+  "hero.location": "Medellín, Colombia · Remoto o híbrido",
   "hero.cta.contact": "Contactarme",
   "hero.cta.cv": "Descargar CV",
+
+  "experience.title": "Experiencia",
+  "experience.present": "Actualidad",
+  "experience.stack": "Tecnologías usadas",
 
   "about.title": "Sobre mí",
   "about.who.title": "Quién soy",
   "about.who.body": "Ingeniero de software full stack con más de 5 años construyendo aplicaciones web con TypeScript, Node.js, NestJS y React sobre AWS, en proyectos de HR-tech, salud y servicios sociales.",
-  "about.work.title": "Qué he hecho",
-  "about.work.body": "En FullStack Labs construí integraciones con Hireflix, Calendly/Webflow y HubSpot, tareas automatizadas con cron jobs y features sobre NestJS, React y PostgreSQL, probadas con Vitest y Playwright. En Sofka trabajé en plataformas de salud para SURA, eMed y Compensar: APIs REST, migración a AWS con Terraform y backend en Java Spring Boot con Clean Architecture.",
   "about.ai.title": "Cómo trabajo",
   "about.ai.body": "Uso Claude Code a diario para desarrollo asistido por IA: creé agentes especializados y una skill de code review, y cada cambio pasa por revisión y pruebas automatizadas antes de llegar a producción.",
-  "about.stack.title": "Stack"
+  "about.stack.title": "Stack",
+
+  "certifications.title": "Certificaciones",
+  "certifications.view": "Ver credencial",
+  "certifications.courses": "Cursos"
 }

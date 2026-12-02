@@ -1,0 +1,162 @@
+---
+import { experience } from '../data/experience';
+import { formatMonth, getLang, useTranslations } from '../i18n/utils';
+import TechChips from './TechChips.astro';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+---
+
+<section id="experience" class="section container" aria-labelledby="experience-title">
+  <p class="label" aria-hidden="true">// 01</p>
+  <h2 id="experience-title" class="section-title reveal">{t('experience.title')}</h2>
+
+  <ol class="timeline">
+    {
+      experience.map((job) => (
+        <li class="job">
+          <p class="job-meta mono reveal">
+            <span>
+              <time datetime={job.start}>{formatMonth(job.start, lang)}</time>
+              {' — '}
+              {job.end ? <time datetime={job.end}>{formatMonth(job.end, lang)}</time> : t('experience.present')}
+            </span>
+            <span>{job.location[lang]}</span>
+          </p>
+
+          <div class="job-body">
+            <h3 class="job-title reveal">
+              {job.role[lang]} <span class="company">· {job.company}</span>
+            </h3>
+
+            {job.summary && <p class="job-summary reveal">{job.summary[lang]}</p>}
+
+            {job.highlights && (
+              <ul class="highlights reveal">
+                {job.highlights.map((item) => (
+                  <li>{item[lang]}</li>
+                ))}
+              </ul>
+            )}
+
+            {job.projects?.map((project) => (
+              <div class="project reveal">
+                <h4 class="project-name mono">
+                  {project.name} <span class="project-context">— {project.context[lang]}</span>
+                </h4>
+                <ul class="highlights">
+                  {project.highlights.map((item) => (
+                    <li>{item[lang]}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            {job.stack && <TechChips items={job.stack} label={t('experience.stack')} class="job-stack reveal" />}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .timeline {
+    display: grid;
+    gap: 3.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Mobile: dates on top of the content. Wider screens: dates in their own column. */
+  .job {
+    display: grid;
+    gap: 0.75rem 2.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .job {
+      grid-template-columns: 11rem 1fr;
+    }
+  }
+
+  .job-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 0.3rem;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  /* Vertical timeline line with a dot for each job */
+  .job-body {
+    position: relative;
+    max-width: 44rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .job-body::before {
+    content: '';
+    position: absolute;
+    top: 0.55rem;
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .job-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .company {
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+
+  .job-summary {
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  .highlights {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-left: 1.25rem;
+    /* Terminal-style bullet */
+    list-style-type: '› ';
+    color: var(--color-muted);
+  }
+
+  .highlights li::marker {
+    color: var(--color-accent);
+  }
+
+  .project {
+    margin-top: 1.5rem;
+  }
+
+  .project-name {
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .project-context {
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+
+  .project .highlights {
+    margin-top: 0.5rem;
+  }
+
+  /* :global() because the class is applied inside the TechChips component */
+  .job-body :global(.job-stack) {
+    margin-top: 1.25rem;
+  }
+</style>
